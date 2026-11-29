@@ -217,7 +217,7 @@ async def load_fitdays():
                 ),
                 "bone_mass": value_or_none(
                     measurement,
-                    "bone_mass",
+                    "bone_mass_kg",
                 ),
             }
 
