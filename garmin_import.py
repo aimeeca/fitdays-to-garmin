@@ -25,7 +25,7 @@ HEIGHT_M = float(os.environ.get("HEIGHT_M", "1.70"))
 FITDAYS_PROFILE = os.environ.get("FITDAYS_PROFILE", "").strip()
 
 # Never send older Fitdays measurements to Garmin
-SYNC_FROM = "2026-11-26"
+SYNC_FROM = "2026-11-29"
 
 
 TOKENSTORE = os.path.expanduser("~/.garminconnect")
@@ -215,6 +215,10 @@ async def load_fitdays():
                     measurement,
                     "bmr",
                 ),
+                "bone_mass": value_or_none(
+                    measurement,
+                    "bone_mass",
+                ),
             }
 
             entry["filled"] = sum(
@@ -258,6 +262,7 @@ def payload(entry):
         "muscle_mass",
         "basal_met",
         "visceral_fat_rating",
+        "bone_mass",
     )
 
     for field in optional_fields:
