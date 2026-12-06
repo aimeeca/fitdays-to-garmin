@@ -112,11 +112,11 @@ async def load_fitdays():
             "FITDAYS_EMAIL and FITDAYS_PASSWORD must be configured."
         )
 
-        print("Logging in to Fitdays...")
-        client = FitdaysClient(server="eu")
-        await client.async_login(email, password)
-        async with client:
-            result = await client.get_sync()
+    print("Logging in to Fitdays...")
+    client = FitdaysClient(server="eu")
+    await client.async_login(email, password)
+    async with client:
+        result = await client.get_sync()
 
         print(f"Fitdays returned {len(result.measurements)} measurements.")
 
