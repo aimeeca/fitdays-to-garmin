@@ -1,2 +1,2 @@
 garminconnect>=0.3.11
-fitdays==2.0.0
+fitdays==1.0.2
