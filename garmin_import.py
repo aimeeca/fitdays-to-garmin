@@ -113,10 +113,8 @@ async def load_fitdays():
         )
 
     print("Logging in to Fitdays...")
-    client = FitdaysClient(server_type=2)
-    await client.async_login(email, password)
-    async with client:
-        result = await client.get_sync()
+    async with await FitdaysClient.login(email, password) as client:
+
 
         print(f"Fitdays returned {len(result.measurements)} measurements.")
 
