@@ -111,6 +111,11 @@ async def load_fitdays():
         sys.exit(
             "FITDAYS_EMAIL and FITDAYS_PASSWORD must be configured."
         )
+        
+    # Forceer de library om de nieuwe gemigreerde Fitdays API-server te gebruiken
+    from fitdays.client import BASE_URL
+    import fitdays.client
+    fitdays.client.BASE_URL = "https://fitdays.com" # of het specifieke v2 endpoint
 
     print("Logging in to Fitdays...")
     async with await FitdaysClient.login(email, password) as client:
